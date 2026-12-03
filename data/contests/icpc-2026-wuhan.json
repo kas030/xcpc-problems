@@ -1,0 +1,196 @@
+{
+  "id": "icpc-2026-wuhan",
+  "name": "「华为杯」第 51 届 ICPC 国际大学生程序设计竞赛区域赛武汉站 - 正式赛",
+  "shortName": "26-ICPC-武汉",
+  "year": 2026,
+  "series": "ICPC",
+  "kind": "regional",
+  "sourcePath": "icpc/51st/wuhan",
+  "qojContestId": 4694,
+  "mappingSource": "https://qoj.ac/contest/4694?v=1",
+  "finalVerified": true,
+  "finalEvidence": "https://board.xcpcio.com/icpc/51st/wuhan/",
+  "eligibleGroup": "official",
+  "medalPolicy": {
+    "kind": "source-counts"
+  },
+  "statement": {
+    "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+    "language": "en",
+    "format": "pdf",
+    "provenance": "official"
+  },
+  "problems": [
+    {
+      "label": "A",
+      "title": "It Is Late at Night, Remember to Rest",
+      "qojId": 23656,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 3,
+        "endPage": 4
+      }
+    },
+    {
+      "label": "B",
+      "title": "When Does BPE Stop Doubling?",
+      "qojId": 23657,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 5,
+        "endPage": 6
+      }
+    },
+    {
+      "label": "C",
+      "title": "Congruence Equation of Puro",
+      "qojId": 23658,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 7,
+        "endPage": 7
+      }
+    },
+    {
+      "label": "D",
+      "title": "Travel Plan",
+      "qojId": 23659,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 9,
+        "endPage": 10
+      }
+    },
+    {
+      "label": "E",
+      "title": "Coffee Record",
+      "qojId": 23660,
+      "interactive": true,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 11,
+        "endPage": 13
+      }
+    },
+    {
+      "label": "F",
+      "title": "Skill Activation Order",
+      "qojId": 23661,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 15,
+        "endPage": 16
+      }
+    },
+    {
+      "label": "G",
+      "title": "Shuffle Playlist",
+      "qojId": 23662,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 17,
+        "endPage": 18
+      }
+    },
+    {
+      "label": "H",
+      "title": "Galaxy War",
+      "qojId": 23663,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 19,
+        "endPage": 20
+      }
+    },
+    {
+      "label": "I",
+      "title": "Karma Gate",
+      "qojId": 23664,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 21,
+        "endPage": 22
+      }
+    },
+    {
+      "label": "J",
+      "title": "Number Game",
+      "qojId": 23665,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 23,
+        "endPage": 23
+      }
+    },
+    {
+      "label": "K",
+      "title": "Salary Adjustment",
+      "qojId": 23666,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 25,
+        "endPage": 26
+      }
+    },
+    {
+      "label": "L",
+      "title": "Jigsaw Puzzle",
+      "qojId": 23667,
+      "interactive": true,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 27,
+        "endPage": 28
+      }
+    },
+    {
+      "label": "M",
+      "title": "Empire of Construction",
+      "qojId": 23668,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 29,
+        "endPage": 30
+      }
+    }
+  ]
+}

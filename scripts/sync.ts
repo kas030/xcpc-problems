@@ -9,7 +9,7 @@ const args = process.argv.slice(2);
 const only = args.find(a => a.startsWith('--contest='))?.slice('--contest='.length);
 const known = await definitions();
 if (only && !known.some(c => c.id === only)) throw new Error(`未知比赛：${only}`);
-const index = flattenIndex(JSON.parse(await fetchText('https://board.xcpcio.com/data/index/contest_list.json')));
+const index = flattenIndex(JSON.parse(await fetchText('https://board-data.xcpcio.com/data/index/contest_list.json')));
 if (!index.length) throw new Error('比赛索引为空，停止更新');
 const discovered = index.filter(c => isCompetition(c.sourcePath) && !known.some(k => k.sourcePath === c.sourcePath))
   .sort((a, b) => b.startTime - a.startTime || a.sourcePath.localeCompare(b.sourcePath));

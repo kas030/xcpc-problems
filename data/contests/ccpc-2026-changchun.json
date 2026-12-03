@@ -1,0 +1,196 @@
+{
+  "id": "ccpc-2026-changchun",
+  "name": "第 12 届 CCPC 中国大学生程序设计竞赛长春站 - 正式赛",
+  "shortName": "26-CCPC-长春",
+  "year": 2026,
+  "series": "CCPC",
+  "kind": "regional",
+  "sourcePath": "ccpc/12th/changchun",
+  "qojContestId": 4582,
+  "mappingSource": "https://qoj.ac/contest/4582",
+  "finalVerified": true,
+  "finalEvidence": "https://board.xcpcio.com/ccpc/12th/changchun/",
+  "eligibleGroup": "official",
+  "medalPolicy": {
+    "kind": "source-counts"
+  },
+  "statement": {
+    "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+    "language": "zh",
+    "format": "pdf",
+    "provenance": "official"
+  },
+  "problems": [
+    {
+      "label": "A",
+      "title": "又一道纸笔问题",
+      "qojId": 22910,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 2,
+        "endPage": 3
+      }
+    },
+    {
+      "label": "B",
+      "title": "别样的选课大战",
+      "qojId": 22911,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 4,
+        "endPage": 6
+      }
+    },
+    {
+      "label": "C",
+      "title": "无忧旋律",
+      "qojId": 22912,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 8,
+        "endPage": 9
+      }
+    },
+    {
+      "label": "D",
+      "title": "平均",
+      "qojId": 22913,
+      "interactive": true,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 10,
+        "endPage": 11
+      }
+    },
+    {
+      "label": "E",
+      "title": "遍历",
+      "qojId": 22914,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 12,
+        "endPage": 13
+      }
+    },
+    {
+      "label": "F",
+      "title": "删除",
+      "qojId": 22915,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 14,
+        "endPage": 15
+      }
+    },
+    {
+      "label": "G",
+      "title": "异或王国",
+      "qojId": 22916,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 16,
+        "endPage": 18
+      }
+    },
+    {
+      "label": "H",
+      "title": "数学王国",
+      "qojId": 22917,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 20,
+        "endPage": 21
+      }
+    },
+    {
+      "label": "I",
+      "title": "事不过三",
+      "qojId": 22918,
+      "interactive": true,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 22,
+        "endPage": 25
+      }
+    },
+    {
+      "label": "J",
+      "title": "送给好友的惊喜",
+      "qojId": 22919,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 26,
+        "endPage": 27
+      }
+    },
+    {
+      "label": "K",
+      "title": "纸带染色",
+      "qojId": 22920,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 28,
+        "endPage": 29
+      }
+    },
+    {
+      "label": "L",
+      "title": "故事",
+      "qojId": 22921,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 30,
+        "endPage": 31
+      }
+    },
+    {
+      "label": "M",
+      "title": "余镜",
+      "qojId": 22922,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 32,
+        "endPage": 33
+      }
+    }
+  ]
+}

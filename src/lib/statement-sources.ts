@@ -2,6 +2,9 @@ import type { Statement } from './schema';
 
 // Source URLs must match exactly, including per-problem overrides.
 export const statementSources: Record<string, string> = {
+  'https://qoj.ac/download.php?type=attachments&id=4613&r=0': 'ccpc-2026-girl.pdf',
+  'https://qoj.ac/download.php?type=attachments&id=4582&r=0': 'ccpc-2026-changchun.pdf',
+  'https://qoj.ac/download.php?type=attachments&id=4694&r=0': 'icpc-2026-wuhan.pdf',
   'https://qoj.ac/download.php?type=statement&id=6748&ver=default': 'icpc-2023-xian-invitational-H.pdf',
   'https://qoj.ac/download.php?type=statement&id=20725': 'ccpc-2026-online-qualification-K.pdf',
   'https://qoj.ac/download.php?type=statement&id=20722': 'ccpc-2026-online-qualification-H.pdf',

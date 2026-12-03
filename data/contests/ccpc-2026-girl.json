@@ -1,0 +1,181 @@
+{
+  "id": "ccpc-2026-girl",
+  "name": "第 12 届 CCPC 中国大学生程序设计竞赛女生专场 - 正式赛",
+  "shortName": "26-CCPC-女生",
+  "year": 2026,
+  "series": "CCPC",
+  "kind": "regional",
+  "sourcePath": "ccpc/12th/girl",
+  "qojContestId": 4613,
+  "mappingSource": "https://qoj.ac/contest/4613",
+  "finalVerified": true,
+  "finalEvidence": "https://board.xcpcio.com/ccpc/12th/girl/",
+  "eligibleGroup": "official",
+  "medalPolicy": {
+    "kind": "source-counts"
+  },
+  "statement": {
+    "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+    "language": "zh",
+    "format": "pdf",
+    "provenance": "official"
+  },
+  "problems": [
+    {
+      "label": "A",
+      "title": "又是环状线",
+      "qojId": 23631,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 2,
+        "endPage": 2
+      }
+    },
+    {
+      "label": "B",
+      "title": "不平衡指数",
+      "qojId": 23632,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 3,
+        "endPage": 3
+      }
+    },
+    {
+      "label": "C",
+      "title": "疫情防控",
+      "qojId": 23633,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 4,
+        "endPage": 4
+      }
+    },
+    {
+      "label": "D",
+      "title": "三角形区间计数",
+      "qojId": 23634,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 5,
+        "endPage": 5
+      }
+    },
+    {
+      "label": "E",
+      "title": "可带负权的背包问题",
+      "qojId": 23635,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 6,
+        "endPage": 6
+      }
+    },
+    {
+      "label": "F",
+      "title": "区间测速",
+      "qojId": 23636,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 7,
+        "endPage": 7
+      }
+    },
+    {
+      "label": "G",
+      "title": "潮汐",
+      "qojId": 23637,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 8,
+        "endPage": 8
+      }
+    },
+    {
+      "label": "H",
+      "title": "赛事直播",
+      "qojId": 23638,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 9,
+        "endPage": 9
+      }
+    },
+    {
+      "label": "I",
+      "title": "游园会",
+      "qojId": 23639,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 10,
+        "endPage": 10
+      }
+    },
+    {
+      "label": "J",
+      "title": "奶茶骑士",
+      "qojId": 23640,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 11,
+        "endPage": 11
+      }
+    },
+    {
+      "label": "K",
+      "title": "王国保卫战6：新启程",
+      "qojId": 23641,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 12,
+        "endPage": 13
+      }
+    },
+    {
+      "label": "L",
+      "title": "CCPC 新赛制 2",
+      "qojId": 23642,
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official",
+        "page": 14,
+        "endPage": 16
+      }
+    }
+  ]
+}

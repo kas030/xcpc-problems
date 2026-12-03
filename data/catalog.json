@@ -2,8 +2,68 @@
   "schemaVersion": 2,
   "algorithmVersion": "medal-cohort-v3",
   "threshold": 0.5,
-  "updatedAt": "2026-11-07T17:25:52.521Z",
+  "updatedAt": "2026-12-03T08:38:34.927Z",
   "contests": [
+    {
+      "id": "icpc-2026-wuhan",
+      "name": "「华为杯」第 51 届 ICPC 国际大学生程序设计竞赛区域赛武汉站 - 正式赛",
+      "shortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "kind": "regional",
+      "date": "2026-11-01T02:00:00.000Z",
+      "boardUrl": "https://board.xcpcio.com/icpc/51st/wuhan/",
+      "qojUrl": "https://qoj.ac/contest/4694?v=1",
+      "sourceUrl": "https://github.com/xcpcio/board-data/tree/99d66317e477d2479ce38ef847e8a697930a4584/data/icpc/51st/wuhan",
+      "sourceRevision": "99d66317e477d2479ce38ef847e8a697930a4584",
+      "syncedAt": "2026-12-03T08:38:23.397Z",
+      "participants": 369,
+      "problemCount": 13,
+      "classificationNote": "按上游榜单配置的奖牌人数分组",
+      "medalBasis": "source-counts",
+      "medalCounts": {
+        "gold": 37,
+        "silver": 74,
+        "bronze": 111
+      },
+      "medalSource": "https://github.com/xcpcio/board-data/blob/99d66317e477d2479ce38ef847e8a697930a4584/data/icpc/51st/wuhan/config.json",
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl",
+      "name": "第 12 届 CCPC 中国大学生程序设计竞赛女生专场 - 正式赛",
+      "shortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "kind": "regional",
+      "date": "2026-11-01T01:00:00.000Z",
+      "boardUrl": "https://board.xcpcio.com/ccpc/12th/girl/",
+      "qojUrl": "https://qoj.ac/contest/4613",
+      "sourceUrl": "https://github.com/xcpcio/board-data/tree/99d66317e477d2479ce38ef847e8a697930a4584/data/ccpc/12th/girl",
+      "sourceRevision": "99d66317e477d2479ce38ef847e8a697930a4584",
+      "syncedAt": "2026-12-03T08:38:34.927Z",
+      "participants": 226,
+      "problemCount": 12,
+      "classificationNote": "按上游榜单配置的奖牌人数分组",
+      "medalBasis": "source-counts",
+      "medalCounts": {
+        "gold": 23,
+        "silver": 45,
+        "bronze": 68
+      },
+      "medalSource": "https://github.com/xcpcio/board-data/blob/99d66317e477d2479ce38ef847e8a697930a4584/data/ccpc/12th/girl/config.json",
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "provenance": "official"
+      }
+    },
     {
       "id": "icpc-2026-chengdu",
       "name": "「华为杯」第 51 届 ICPC 国际大学生程序设计竞赛区域赛成都站 - 正式赛",
@@ -30,6 +90,36 @@
       "statement": {
         "url": "https://qoj.ac/download.php?type=attachments&id=4607&r=0",
         "language": "en",
+        "format": "pdf",
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun",
+      "name": "第 12 届 CCPC 中国大学生程序设计竞赛长春站 - 正式赛",
+      "shortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "kind": "regional",
+      "date": "2026-10-18T01:00:00.000Z",
+      "boardUrl": "https://board.xcpcio.com/ccpc/12th/changchun/",
+      "qojUrl": "https://qoj.ac/contest/4582",
+      "sourceUrl": "https://github.com/xcpcio/board-data/tree/99d66317e477d2479ce38ef847e8a697930a4584/data/ccpc/12th/changchun",
+      "sourceRevision": "99d66317e477d2479ce38ef847e8a697930a4584",
+      "syncedAt": "2026-12-03T08:38:29.773Z",
+      "participants": 301,
+      "problemCount": 13,
+      "classificationNote": "按上游榜单配置的奖牌人数分组",
+      "medalBasis": "source-counts",
+      "medalCounts": {
+        "gold": 30,
+        "silver": 60,
+        "bronze": 90
+      },
+      "medalSource": "https://github.com/xcpcio/board-data/blob/99d66317e477d2479ce38ef847e8a697930a4584/data/ccpc/12th/changchun/config.json",
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
         "format": "pdf",
         "provenance": "official"
       }
@@ -2097,6 +2187,1006 @@
   ],
   "problems": [
     {
+      "id": "icpc-2026-wuhan/A",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "A",
+      "title": "It Is Late at Night, Remember to Rest",
+      "qojId": 23656,
+      "interactive": false,
+      "difficulty": "warmup",
+      "reason": "铜牌组赛内通过率达到 90%，且全部正式队伍赛内通过率达到 80%",
+      "solved": 369,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 111,
+          "total": 111,
+          "rate": 1
+        },
+        "silver": {
+          "solved": 74,
+          "total": 74,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 37,
+          "total": 37,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 3,
+        "endPage": 4,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/B",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "B",
+      "title": "When Does BPE Stop Doubling?",
+      "qojId": 23657,
+      "interactive": false,
+      "difficulty": "gold",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 55,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 111,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 19,
+          "total": 74,
+          "rate": 0.25675675675675674
+        },
+        "gold": {
+          "solved": 36,
+          "total": 37,
+          "rate": 0.972972972972973
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 5,
+        "endPage": 6,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/C",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "C",
+      "title": "Congruence Equation of Puro",
+      "qojId": 23658,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 2,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 111,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 74,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 2,
+          "total": 37,
+          "rate": 0.05405405405405406
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 7,
+        "endPage": 7,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/D",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "D",
+      "title": "Travel Plan",
+      "qojId": 23659,
+      "interactive": false,
+      "difficulty": "warmup",
+      "reason": "铜牌组赛内通过率达到 90%，且全部正式队伍赛内通过率达到 80%",
+      "solved": 328,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 110,
+          "total": 111,
+          "rate": 0.990990990990991
+        },
+        "silver": {
+          "solved": 74,
+          "total": 74,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 37,
+          "total": 37,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 9,
+        "endPage": 10,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/E",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "E",
+      "title": "Coffee Record",
+      "qojId": 23660,
+      "interactive": true,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 3,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 111,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 74,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 3,
+          "total": 37,
+          "rate": 0.08108108108108109
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 11,
+        "endPage": 13,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/F",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "F",
+      "title": "Skill Activation Order",
+      "qojId": 23661,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 3,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 111,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 74,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 3,
+          "total": 37,
+          "rate": 0.08108108108108109
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 15,
+        "endPage": 16,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/G",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "G",
+      "title": "Shuffle Playlist",
+      "qojId": 23662,
+      "interactive": false,
+      "difficulty": "silver",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 95,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 11,
+          "total": 111,
+          "rate": 0.0990990990990991
+        },
+        "silver": {
+          "solved": 48,
+          "total": 74,
+          "rate": 0.6486486486486487
+        },
+        "gold": {
+          "solved": 36,
+          "total": 37,
+          "rate": 0.972972972972973
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 17,
+        "endPage": 18,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/H",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "H",
+      "title": "Galaxy War",
+      "qojId": 23663,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 0,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 111,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 74,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 0,
+          "total": 37,
+          "rate": 0
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 19,
+        "endPage": 20,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/I",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "I",
+      "title": "Karma Gate",
+      "qojId": 23664,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 19,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 111,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 1,
+          "total": 74,
+          "rate": 0.013513513513513514
+        },
+        "gold": {
+          "solved": 18,
+          "total": 37,
+          "rate": 0.4864864864864865
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 21,
+        "endPage": 22,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/J",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "J",
+      "title": "Number Game",
+      "qojId": 23665,
+      "interactive": false,
+      "difficulty": "silver",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 117,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 25,
+          "total": 111,
+          "rate": 0.22522522522522523
+        },
+        "silver": {
+          "solved": 52,
+          "total": 74,
+          "rate": 0.7027027027027027
+        },
+        "gold": {
+          "solved": 37,
+          "total": 37,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 23,
+        "endPage": 23,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/K",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "K",
+      "title": "Salary Adjustment",
+      "qojId": 23666,
+      "interactive": false,
+      "difficulty": "bronze",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 232,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 101,
+          "total": 111,
+          "rate": 0.9099099099099099
+        },
+        "silver": {
+          "solved": 74,
+          "total": 74,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 37,
+          "total": 37,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 25,
+        "endPage": 26,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/L",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "L",
+      "title": "Jigsaw Puzzle",
+      "qojId": 23667,
+      "interactive": true,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 4,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 111,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 74,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 4,
+          "total": 37,
+          "rate": 0.10810810810810811
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 27,
+        "endPage": 28,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "icpc-2026-wuhan/M",
+      "contestId": "icpc-2026-wuhan",
+      "contestShortName": "26-ICPC-武汉",
+      "year": 2026,
+      "series": "ICPC",
+      "label": "M",
+      "title": "Empire of Construction",
+      "qojId": 23668,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 0,
+      "participants": 369,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 111,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 74,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 0,
+          "total": 37,
+          "rate": 0
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4694&r=0",
+        "language": "en",
+        "format": "pdf",
+        "page": 29,
+        "endPage": 30,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/A",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "A",
+      "title": "又是环状线",
+      "qojId": 23631,
+      "interactive": false,
+      "difficulty": "warmup",
+      "reason": "铜牌组赛内通过率达到 90%，且全部正式队伍赛内通过率达到 80%",
+      "solved": 225,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 68,
+          "total": 68,
+          "rate": 1
+        },
+        "silver": {
+          "solved": 45,
+          "total": 45,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 23,
+          "total": 23,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 2,
+        "endPage": 2,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/B",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "B",
+      "title": "不平衡指数",
+      "qojId": 23632,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 11,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 68,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 45,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 11,
+          "total": 23,
+          "rate": 0.4782608695652174
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 3,
+        "endPage": 3,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/C",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "C",
+      "title": "疫情防控",
+      "qojId": 23633,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 6,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 68,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 45,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 6,
+          "total": 23,
+          "rate": 0.2608695652173913
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 4,
+        "endPage": 4,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/D",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "D",
+      "title": "三角形区间计数",
+      "qojId": 23634,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 1,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 68,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 45,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 1,
+          "total": 23,
+          "rate": 0.043478260869565216
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 5,
+        "endPage": 5,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/E",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "E",
+      "title": "可带负权的背包问题",
+      "qojId": 23635,
+      "interactive": false,
+      "difficulty": "silver",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 94,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 26,
+          "total": 68,
+          "rate": 0.38235294117647056
+        },
+        "silver": {
+          "solved": 45,
+          "total": 45,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 23,
+          "total": 23,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 6,
+        "endPage": 6,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/F",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "F",
+      "title": "区间测速",
+      "qojId": 23636,
+      "interactive": false,
+      "difficulty": "warmup",
+      "reason": "铜牌组赛内通过率达到 90%，且全部正式队伍赛内通过率达到 80%",
+      "solved": 224,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 68,
+          "total": 68,
+          "rate": 1
+        },
+        "silver": {
+          "solved": 45,
+          "total": 45,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 23,
+          "total": 23,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 7,
+        "endPage": 7,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/G",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "G",
+      "title": "潮汐",
+      "qojId": 23637,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 0,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 68,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 45,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 0,
+          "total": 23,
+          "rate": 0
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 8,
+        "endPage": 8,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/H",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "H",
+      "title": "赛事直播",
+      "qojId": 23638,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 0,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 68,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 45,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 0,
+          "total": 23,
+          "rate": 0
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 9,
+        "endPage": 9,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/I",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "I",
+      "title": "游园会",
+      "qojId": 23639,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 2,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 68,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 45,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 2,
+          "total": 23,
+          "rate": 0.08695652173913043
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 10,
+        "endPage": 10,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/J",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "J",
+      "title": "奶茶骑士",
+      "qojId": 23640,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 2,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 68,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 45,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 2,
+          "total": 23,
+          "rate": 0.08695652173913043
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 11,
+        "endPage": 11,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/K",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "K",
+      "title": "王国保卫战6：新启程",
+      "qojId": 23641,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 9,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 1,
+          "total": 68,
+          "rate": 0.014705882352941176
+        },
+        "silver": {
+          "solved": 0,
+          "total": 45,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 8,
+          "total": 23,
+          "rate": 0.34782608695652173
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 12,
+        "endPage": 13,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-girl/L",
+      "contestId": "ccpc-2026-girl",
+      "contestShortName": "26-CCPC-女生",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "L",
+      "title": "CCPC 新赛制 2",
+      "qojId": 23642,
+      "interactive": false,
+      "difficulty": "warmup",
+      "reason": "铜牌组赛内通过率达到 90%，且全部正式队伍赛内通过率达到 80%",
+      "solved": 202,
+      "participants": 226,
+      "cohorts": {
+        "bronze": {
+          "solved": 68,
+          "total": 68,
+          "rate": 1
+        },
+        "silver": {
+          "solved": 45,
+          "total": 45,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 23,
+          "total": 23,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4613&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 14,
+        "endPage": 16,
+        "provenance": "official"
+      }
+    },
+    {
       "id": "icpc-2026-chengdu/A",
       "contestId": "icpc-2026-chengdu",
       "contestShortName": "26-ICPC-成都",
@@ -2679,6 +3769,526 @@
         "status": "qoj",
         "language": "zh",
         "source": "https://qoj.ac/problem/23604/statement/zh_cn"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/A",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "A",
+      "title": "又一道纸笔问题",
+      "qojId": 22910,
+      "interactive": false,
+      "difficulty": "warmup",
+      "reason": "铜牌组赛内通过率达到 90%，且全部正式队伍赛内通过率达到 80%",
+      "solved": 256,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 90,
+          "total": 90,
+          "rate": 1
+        },
+        "silver": {
+          "solved": 59,
+          "total": 60,
+          "rate": 0.9833333333333333
+        },
+        "gold": {
+          "solved": 30,
+          "total": 30,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 2,
+        "endPage": 3,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/B",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "B",
+      "title": "别样的选课大战",
+      "qojId": 22911,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 8,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 90,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 60,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 8,
+          "total": 30,
+          "rate": 0.26666666666666666
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 4,
+        "endPage": 6,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/C",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "C",
+      "title": "无忧旋律",
+      "qojId": 22912,
+      "interactive": false,
+      "difficulty": "warmup",
+      "reason": "铜牌组赛内通过率达到 90%，且全部正式队伍赛内通过率达到 80%",
+      "solved": 287,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 90,
+          "total": 90,
+          "rate": 1
+        },
+        "silver": {
+          "solved": 60,
+          "total": 60,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 30,
+          "total": 30,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 8,
+        "endPage": 9,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/D",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "D",
+      "title": "平均",
+      "qojId": 22913,
+      "interactive": true,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 1,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 90,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 60,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 1,
+          "total": 30,
+          "rate": 0.03333333333333333
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 10,
+        "endPage": 11,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/E",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "E",
+      "title": "遍历",
+      "qojId": 22914,
+      "interactive": false,
+      "difficulty": "silver",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 77,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 16,
+          "total": 90,
+          "rate": 0.17777777777777778
+        },
+        "silver": {
+          "solved": 35,
+          "total": 60,
+          "rate": 0.5833333333333334
+        },
+        "gold": {
+          "solved": 24,
+          "total": 30,
+          "rate": 0.8
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 12,
+        "endPage": 13,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/F",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "F",
+      "title": "删除",
+      "qojId": 22915,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 13,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 90,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 1,
+          "total": 60,
+          "rate": 0.016666666666666666
+        },
+        "gold": {
+          "solved": 12,
+          "total": 30,
+          "rate": 0.4
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 14,
+        "endPage": 15,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/G",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "G",
+      "title": "异或王国",
+      "qojId": 22916,
+      "interactive": false,
+      "difficulty": "gold",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 49,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 3,
+          "total": 90,
+          "rate": 0.03333333333333333
+        },
+        "silver": {
+          "solved": 18,
+          "total": 60,
+          "rate": 0.3
+        },
+        "gold": {
+          "solved": 28,
+          "total": 30,
+          "rate": 0.9333333333333333
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 16,
+        "endPage": 18,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/H",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "H",
+      "title": "数学王国",
+      "qojId": 22917,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 0,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 90,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 60,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 0,
+          "total": 30,
+          "rate": 0
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 20,
+        "endPage": 21,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/I",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "I",
+      "title": "事不过三",
+      "qojId": 22918,
+      "interactive": true,
+      "difficulty": "silver",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 71,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 9,
+          "total": 90,
+          "rate": 0.1
+        },
+        "silver": {
+          "solved": 33,
+          "total": 60,
+          "rate": 0.55
+        },
+        "gold": {
+          "solved": 27,
+          "total": 30,
+          "rate": 0.9
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 22,
+        "endPage": 25,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/J",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "J",
+      "title": "送给好友的惊喜",
+      "qojId": 22919,
+      "interactive": false,
+      "difficulty": "warmup",
+      "reason": "铜牌组赛内通过率达到 90%，且全部正式队伍赛内通过率达到 80%",
+      "solved": 288,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 90,
+          "total": 90,
+          "rate": 1
+        },
+        "silver": {
+          "solved": 60,
+          "total": 60,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 30,
+          "total": 30,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 26,
+        "endPage": 27,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/K",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "K",
+      "title": "纸带染色",
+      "qojId": 22920,
+      "interactive": false,
+      "difficulty": "silver",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 129,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 39,
+          "total": 90,
+          "rate": 0.43333333333333335
+        },
+        "silver": {
+          "solved": 56,
+          "total": 60,
+          "rate": 0.9333333333333333
+        },
+        "gold": {
+          "solved": 30,
+          "total": 30,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 28,
+        "endPage": 29,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/L",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "L",
+      "title": "故事",
+      "qojId": 22921,
+      "interactive": false,
+      "difficulty": "challenge",
+      "reason": "各奖牌组赛内通过率均未达到 50%",
+      "solved": 5,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 0,
+          "total": 90,
+          "rate": 0
+        },
+        "silver": {
+          "solved": 0,
+          "total": 60,
+          "rate": 0
+        },
+        "gold": {
+          "solved": 5,
+          "total": 30,
+          "rate": 0.16666666666666666
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 30,
+        "endPage": 31,
+        "provenance": "official"
+      }
+    },
+    {
+      "id": "ccpc-2026-changchun/M",
+      "contestId": "ccpc-2026-changchun",
+      "contestShortName": "26-CCPC-长春",
+      "year": 2026,
+      "series": "CCPC",
+      "label": "M",
+      "title": "余镜",
+      "qojId": 22922,
+      "interactive": false,
+      "difficulty": "bronze",
+      "reason": "该奖牌组至少 50% 的队伍在赛内通过",
+      "solved": 181,
+      "participants": 301,
+      "cohorts": {
+        "bronze": {
+          "solved": 73,
+          "total": 90,
+          "rate": 0.8111111111111111
+        },
+        "silver": {
+          "solved": 60,
+          "total": 60,
+          "rate": 1
+        },
+        "gold": {
+          "solved": 30,
+          "total": 30,
+          "rate": 1
+        }
+      },
+      "statement": {
+        "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
+        "language": "zh",
+        "format": "pdf",
+        "page": 32,
+        "endPage": 33,
+        "provenance": "official"
       }
     },
     {
