@@ -13,7 +13,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#dfe6f0" />
+    <meta name="theme-color" content="#edf2f8" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -34,7 +34,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         }
         document.documentElement.dataset.theme = theme;
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#283344' : '#dfe6f0');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#283344' : '#edf2f8');
       })();
     </script>
   </head>
@@ -85,7 +85,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
       const applyTheme = (theme: 'light' | 'dark') => {
         root.dataset.theme = theme;
-        if (meta) meta.content = theme === 'dark' ? '#283344' : '#dfe6f0';
+        if (meta) meta.content = theme === 'dark' ? '#283344' : '#edf2f8';
         if (toggle) {
           const nextLabel = theme === 'dark' ? '切换为浅色主题' : '切换为深色主题';
           toggle.setAttribute('aria-label', nextLabel);

@@ -17,11 +17,11 @@ export function ProblemTable({ problems, caption, contests, solved, onToggleSolv
     {caption && <caption className="sr-only">{caption}</caption>}
     <thead><tr>
       <th scope="col" className="status-column"><span className="sr-only">完成状态</span></th>
-      <th scope="col">题目</th>
-      <th scope="col" className="difficulty-column"><span className="difficulty-heading">难度</span></th>
-      {contests && <th scope="col" className="contest-column">所属比赛</th>}
-      <th scope="col" className="rate-column">赛内通过</th>
-      <th scope="col" className="links-column">链接</th>
+      <th scope="col"><span className="title-heading">题目</span></th>
+      <th scope="col" className="difficulty-column"><span>难度</span></th>
+      {contests && <th scope="col" className="contest-column"><span>所属比赛</span></th>}
+      <th scope="col" className="rate-column"><span>赛内通过</span></th>
+      <th scope="col" className="links-column"><span>链接</span></th>
     </tr></thead>
     <tbody>{problems.map(p => {
       const completed = solved.has(p.id);
