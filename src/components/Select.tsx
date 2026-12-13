@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, ChevronDown } from 'lucide-react';
+import { useDropdown } from './useDropdown';
 
 interface SelectProps<Value extends string> {
   id: string;
@@ -11,13 +12,11 @@ interface SelectProps<Value extends string> {
 }
 
 export default function Select<Value extends string>({ id, label, value, options, onChange }: SelectProps<Value>) {
-  const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [menuStyle, setMenuStyle] = useState<CSSProperties>({});
-  const trigger = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLUListElement>(null);
+  const { open, setOpen, trigger, menu, menuStyle } = useDropdown<HTMLUListElement>();
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const typeahead = useRef({ text: '', time: 0 });
   const selectedIndex = options.findIndex(option => option.value === value);
+  const currentIndex = activeIndex ?? Math.max(0, selectedIndex);
   const listId = `${id}-options`;
 
   const show = (index = Math.max(0, selectedIndex)) => {
@@ -30,52 +29,8 @@ export default function Select<Value extends string>({ id, label, value, options
     setOpen(false);
   };
 
-  // Render outside the table's clipping container, and keep the menu in the viewport.
-  useLayoutEffect(() => {
-    if (!open) return;
-    const position = () => {
-      if (!trigger.current || !menu.current) return;
-      const rect = trigger.current.getBoundingClientRect();
-      if (!trigger.current.getClientRects().length || rect.bottom < 0 || rect.top > window.innerHeight) {
-        setOpen(false);
-        return;
-      }
-      const edge = 8;
-      const gap = 6;
-      const width = Math.min(Math.max(rect.width, 160), window.innerWidth - edge * 2);
-      const below = window.innerHeight - rect.bottom - gap - edge;
-      const above = rect.top - gap - edge;
-      const upwards = below < Math.min(menu.current.scrollHeight, 260) && above > below;
-      const maxHeight = Math.max(0, Math.min(260, upwards ? above : below));
-      const height = Math.min(menu.current.scrollHeight + 2, maxHeight);
-      setMenuStyle({
-        width,
-        maxHeight,
-        left: Math.max(edge, Math.min(rect.right - width, window.innerWidth - width - edge)),
-        top: Math.max(edge, upwards ? rect.top - gap - height : rect.bottom + gap),
-      });
-    };
-    position();
-    window.addEventListener('resize', position);
-    window.addEventListener('scroll', position, true);
-    return () => {
-      window.removeEventListener('resize', position);
-      window.removeEventListener('scroll', position, true);
-    };
-  }, [open]);
-
   useEffect(() => {
-    if (!open) return;
-    const dismiss = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (!trigger.current?.contains(target) && !menu.current?.contains(target)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
+    if (!open || activeIndex === null) return;
     const list = menu.current;
     const option = list?.children[activeIndex] as HTMLElement | undefined;
     if (!list || !option) return;
@@ -88,7 +43,7 @@ export default function Select<Value extends string>({ id, label, value, options
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'Tab') {
-      if (open) choose(activeIndex);
+      if (open) choose(currentIndex);
       return;
     }
     if (event.key === 'Escape') {
@@ -101,13 +56,13 @@ export default function Select<Value extends string>({ id, label, value, options
     }
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      if (open) choose(activeIndex);
+      if (open) choose(currentIndex);
       else show();
       return;
     }
     if (event.altKey && event.key === 'ArrowUp' && open) {
       event.preventDefault();
-      choose(activeIndex);
+      choose(currentIndex);
       return;
     }
     if (['ArrowDown', 'ArrowUp', 'Home', 'End', 'PageDown', 'PageUp'].includes(event.key)) {
@@ -118,7 +73,7 @@ export default function Select<Value extends string>({ id, label, value, options
       else if (!open) show();
       else {
         const step = event.key === 'PageDown' ? 10 : event.key === 'PageUp' ? -10 : event.key === 'ArrowDown' ? 1 : -1;
-        setActiveIndex(index => Math.max(0, Math.min(last, index + step)));
+        setActiveIndex(Math.max(0, Math.min(last, currentIndex + step)));
       }
       return;
     }
@@ -129,7 +84,7 @@ export default function Select<Value extends string>({ id, label, value, options
       const text = (now - typeahead.current.time < 700 ? typeahead.current.text : '') + event.key.toLocaleLowerCase();
       typeahead.current = { text, time: now };
       const query = [...text].every(character => character === text[0]) ? text[0] : text;
-      const start = query.length === 1 ? (open ? activeIndex : selectedIndex) + 1 : activeIndex;
+      const start = query.length === 1 ? (open ? currentIndex : selectedIndex) + 1 : currentIndex;
       const index = options.findIndex((_, offset) => options[(start + offset) % options.length].label.toLocaleLowerCase().startsWith(query));
       if (index !== -1) setActiveIndex((start + index) % options.length);
       else if (!open) setActiveIndex(Math.max(0, selectedIndex));
@@ -148,7 +103,7 @@ export default function Select<Value extends string>({ id, label, value, options
       aria-haspopup="listbox"
       aria-expanded={open}
       aria-controls={open ? listId : undefined}
-      aria-activedescendant={open ? `${listId}-${activeIndex}` : undefined}
+      aria-activedescendant={open && activeIndex !== null ? `${listId}-${activeIndex}` : undefined}
       onClick={() => open ? setOpen(false) : show()}
       onKeyDown={onKeyDown}
       onBlur={() => { if (open) setOpen(false); }}
@@ -157,14 +112,24 @@ export default function Select<Value extends string>({ id, label, value, options
       <ChevronDown className="select-chevron" size={14} aria-hidden="true" />
     </button>
     {open && createPortal(
-      <ul ref={menu} id={listId} role="listbox" aria-label={label} className="select-menu" style={menuStyle}>
+      <ul
+        ref={menu}
+        id={listId}
+        role="listbox"
+        aria-label={label}
+        className="select-menu"
+        style={menuStyle}
+        onPointerMove={event => {
+          // Let CSS handle hover without changing the keyboard selection.
+          if (event.pointerType === 'mouse') setActiveIndex(null);
+        }}
+      >
         {options.map((option, index) => <li
           key={option.value}
           id={`${listId}-${index}`}
           role="option"
           aria-selected={option.value === value}
           className={`select-option ${index === activeIndex ? 'is-active' : ''}`}
-          onPointerMove={event => { if (event.pointerType === 'mouse') setActiveIndex(index); }}
           onPointerDown={event => event.preventDefault()}
           onClick={() => { choose(index); trigger.current?.focus({ preventScroll: true }); }}
         >

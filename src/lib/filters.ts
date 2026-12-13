@@ -36,6 +36,21 @@ export function serializeFilters(filters: Filters) {
   if (filters.order !== defaultSortOrder(filters.sort)) params.set('order', filters.order);
   return params.toString();
 }
+
+export function contestLabel(contest: Pick<Contest, 'shortName'>) {
+  return contest.shortName.replace(/^\d{2}-/, '').replace('-', ' ').replace(/-邀$/, '邀请赛');
+}
+
+export function filterContests(contests: Contest[], year: string, query: string) {
+  const words = query.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
+  return contests.filter(c => {
+    if (year && String(c.year) !== year) return false;
+    if (!words.length) return true;
+    const text = `${c.year} ${c.shortName} ${contestLabel(c)} ${c.name} ${c.id}`.normalize('NFKC').toLowerCase();
+    return words.every(word => text.includes(word));
+  });
+}
+
 export function hasChinese(p: Problem) { return p.markdown?.language === 'zh' || p.statement?.language === 'zh'; }
 export function filterProblems(problems: Problem[], filters: Filters, solved = new Set<string>(), contests: readonly Pick<Contest, 'id' | 'date'>[] = []) {
   const words = filters.query.normalize('NFKC').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
