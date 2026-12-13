@@ -633,41 +633,75 @@ input[type=search]::-webkit-search-cancel-button { cursor: pointer; }
 .level-dot.challenge { background: var(--challenge-accent); }
 .filter-count { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .selected .filter-count { color: inherit; }
-/* Keep the checkbox and its focus ring inside the scroll clip. */
-.contest-options { display: flex; flex-direction: column; gap: 4px; max-height: 320px; margin-inline-start: -5px; padding-inline-start: 5px; padding-inline-end: 8px; overflow-y: auto; }
-.checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; color: var(--ink-3); min-height: 28px; transition: color .14s ease; }
-.checkbox-label:hover { color: var(--ink); }
-.checkbox-label .filter-count { margin-left: auto; }
-.checkbox-label input:checked + span { color: var(--pill-ink); }
-@media (forced-colors: none) {
-  .checkbox-label input[type=checkbox] {
-    appearance: none;
-    display: grid;
-    place-content: center;
-    width: 16px;
-    height: 16px;
-    border: 1px solid var(--divider-muted);
-    border-radius: 5px;
-    background: var(--glass-control-bg);
-    box-shadow: var(--glass-control-shadow);
-    cursor: pointer;
-    transition: border-color .16s ease, box-shadow .16s ease;
-  }
-  .checkbox-label input:checked {
-    background: var(--pill-bg);
-    border-color: var(--primary);
-    box-shadow: inset 0 1px 0 var(--pill-highlight);
-  }
-  .checkbox-label input:checked::before {
-    content: '';
-    width: 8px;
-    height: 4px;
-    border: solid var(--primary-ink);
-    border-width: 0 0 2px 2px;
-    transform: translateY(-1px) rotate(-45deg);
-  }
-  .checkbox-label:hover input { border-color: var(--primary); }
+.contest-menu {
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  outline: none;
+  box-shadow: var(--glass-menu-shadow), inset 0 1px 0 var(--glass-card-border);
 }
+.contest-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  margin-inline: 7px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.contest-search:focus-within { color: var(--primary-ink); border-color: var(--primary); }
+.contest-search input { min-width: 0; flex: 1; padding: 0; border: 0; outline: none; background: none; color: var(--ink); }
+.contest-search input::placeholder { color: var(--muted); }
+.contest-results {
+  --option-gap: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--option-gap);
+  min-height: 0;
+}
+.contest-options {
+  --edge-fade: 18px;
+  position: relative;
+  padding-inline-end: var(--select-gutter);
+  margin-inline-end: -2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--edge-fade);
+  /* Fade clipped rows into the glass while leaving the scrollbar opaque. */
+  mask:
+    linear-gradient(transparent, black var(--fade-top, 0px), black calc(100% - var(--fade-bottom, 0px)), transparent),
+    linear-gradient(black, black) right / var(--scrollbar-size, 0px) 100% no-repeat;
+}
+.contest-options [role=group] {
+  display: grid;
+  gap: var(--option-gap);
+}
+.contest-options [role=group] + [role=group] { margin-top: var(--option-gap); }
+.contest-year {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 32px;
+  padding-inline: calc(var(--select-inset) - var(--select-gutter));
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.contest-current-year { display: grid; }
+.contest-current-year > span { grid-area: 1 / 1; opacity: 0; transition: opacity .12s ease; }
+.contest-current-year > [data-current=true] { opacity: 1; }
+.contest-year::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.contest-no-results { padding: 18px 0; text-align: center; font-size: 12px; color: var(--muted); }
+.contest-options .select-option {
+  width: 100%;
+  font-size: inherit;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+}
+.contest-options .select-option:focus-visible { outline-offset: -2px; }
 .filter-section .select-trigger { width: 100%; }
 .mobile-close, .mobile-filter { display: none !important; }
 
@@ -1532,10 +1566,9 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   .mobile-open .level-options { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .mobile-open .level-option { gap: 10px; min-height: 34px; }
   .mobile-open .level-option:not(.selected) { background: var(--glass-control-bg); border-color: var(--glass-control-border); }
-  .mobile-open .contest-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 5px 14px; }
+  .contest-search { height: 40px; }
   .mobile-close, .mobile-filter { display: inline-flex !important; }
   .filter-section + .filter-section { margin-top: 14px; }
-  .checkbox-label { min-height: 32px; }
   .results-panel { width: 100%; }
   .search-toolbar { gap: 8px; margin-bottom: 10px; }
   .search-box { height: 42px; padding: 0 12px; gap: 8px; }
@@ -1611,7 +1644,6 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 .browser-grid .filter-section legend,
 .browser-grid .filter-label,
 .browser-grid .level-option,
-.browser-grid .checkbox-label,
 .browser-grid .search-box input,
 .browser-grid .button,
 .browser-grid .page-number { font-size: 13px; line-height: 1.5; }
@@ -1622,7 +1654,6 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 .browser-grid .pagination { font-size: 12px; line-height: 1.5; }
 .browser-grid .filter-section legend,
 .browser-grid .filter-label { font-weight: 600; }
-.browser-grid .checkbox-label .filter-count { flex-shrink: 0; }
 
 /* Floating glass tooltip */
 .training-heatmap-tooltip {

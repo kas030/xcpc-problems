@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyFilters, filterProblems, parseFilters, serializeFilters } from '../src/lib/filters';
-import type { Problem } from '../src/lib/schema';
+import { contestLabel, emptyFilters, filterContests, filterProblems, parseFilters, serializeFilters } from '../src/lib/filters';
+import type { Contest, Problem } from '../src/lib/schema';
 
 const problems = [
   { id: 'a/A', title: '金币', label: 'A', qojId: 11, contestId: 'a', contestShortName: '24-ICPC-昆明', year: 2024, difficulty: 'bronze', statement: { language: 'zh' } },
@@ -14,6 +14,22 @@ test('shareable filter state round trips including multiple values and Chinese s
   assert.deepEqual(parseFilters(serializeFilters(normalized)), normalized);
   assert.deepEqual(parseFilters('?level=invalid&sort=evil').difficulties, []);
 });
+
+test('contest search matches cities, full names, abbreviations and multiple keywords independently of problem search', () => {
+  const contests = [
+    { id: 'icpc-2026-wuhan', shortName: '26-ICPC-武汉', year: 2026, series: 'ICPC', name: '区域赛武汉站' },
+    { id: 'icpc-2025-wuhan-invitational', shortName: '25-ICPC-武汉-邀', year: 2025, series: 'ICPC', name: '邀请赛武汉站' },
+  ] as Contest[];
+  assert.deepEqual(filterContests(contests, '2026', ''), [contests[0]]);
+  assert.deepEqual(filterContests(contests, '2025', '区域赛'), []);
+  assert.equal(contestLabel(contests[1]), 'ICPC 武汉邀请赛');
+  assert.equal(filterContests(contests, '', '武汉').length, 2);
+  assert.deepEqual(filterContests(contests, '', '武汉邀请赛'), [contests[1]]);
+  assert.deepEqual(filterContests(contests, '', '区域赛'), [contests[0]]);
+  assert.deepEqual(filterContests(contests, '', '  ｉｃｐｃ 2025 wuhan '), [contests[1]]);
+  assert.deepEqual(filterContests(contests, '', '上海'), []);
+});
+
 test('OR within a facet, AND across facets, plus local progress', () => {
   const f = { ...emptyFilters(), difficulties: ['bronze', 'silver'] as ('bronze' | 'silver')[], contests: ['a'] };
   assert.equal(filterProblems(problems, f).length, 2);

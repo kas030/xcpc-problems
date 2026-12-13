@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, ChevronDown } from 'lucide-react';
+import { useDropdown } from './useDropdown';
 
 interface SelectProps<Value extends string> {
   id: string;
@@ -11,11 +12,8 @@ interface SelectProps<Value extends string> {
 }
 
 export default function Select<Value extends string>({ id, label, value, options, onChange }: SelectProps<Value>) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, trigger, menu, menuStyle } = useDropdown<HTMLUListElement>();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [menuStyle, setMenuStyle] = useState<CSSProperties>({});
-  const trigger = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLUListElement>(null);
   const typeahead = useRef({ text: '', time: 0 });
   const selectedIndex = options.findIndex(option => option.value === value);
   const currentIndex = activeIndex ?? Math.max(0, selectedIndex);
@@ -30,53 +28,6 @@ export default function Select<Value extends string>({ id, label, value, options
     if (options[index]) onChange(options[index].value);
     setOpen(false);
   };
-
-  // Render outside the table's clipping container, and keep the menu in the viewport.
-  useLayoutEffect(() => {
-    if (!open) return;
-    const position = () => {
-      if (!trigger.current || !menu.current) return;
-      const rect = trigger.current.getBoundingClientRect();
-      if (!trigger.current.getClientRects().length || rect.bottom < 0 || rect.top > window.innerHeight) {
-        setOpen(false);
-        return;
-      }
-      const edge = 8;
-      const gap = 6;
-      const width = Math.min(rect.width, window.innerWidth - edge * 2);
-      const below = window.innerHeight - rect.bottom - gap - edge;
-      const above = rect.top - gap - edge;
-      // Allow six touch-sized options plus the panel padding and borders.
-      const heightLimit = 300;
-      const panelHeight = menu.current.scrollHeight + 2;
-      const upwards = below < Math.min(panelHeight, heightLimit) && above > below;
-      const maxHeight = Math.max(0, Math.min(heightLimit, upwards ? above : below));
-      const height = Math.min(panelHeight, maxHeight);
-      setMenuStyle({
-        width,
-        maxHeight,
-        left: Math.max(edge, Math.min(rect.left, window.innerWidth - width - edge)),
-        top: Math.max(edge, upwards ? rect.top - gap - height : rect.bottom + gap),
-      });
-    };
-    position();
-    window.addEventListener('resize', position);
-    window.addEventListener('scroll', position, true);
-    return () => {
-      window.removeEventListener('resize', position);
-      window.removeEventListener('scroll', position, true);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const dismiss = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (!trigger.current?.contains(target) && !menu.current?.contains(target)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
-  }, [open]);
 
   useEffect(() => {
     if (!open || activeIndex === null) return;
