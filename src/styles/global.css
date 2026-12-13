@@ -956,14 +956,20 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   color: var(--muted);
   gap: 8px;
 }
-.pagination > div { display: flex; align-items: center; gap: 4px; }
-.page-number {
+.pagination > div { display: flex; align-items: center; gap: 4px; max-width: 100%; }
+.pagination .icon-button:active:not(:disabled) { transform: none; }
+.page-number, .page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 30px;
   height: 30px;
+  padding: 0;
+}
+.page-number {
   border-radius: var(--radius-pill);
   font-size: 12px;
   color: var(--ink-2);
-  transition: background .16s var(--ease-liquid), color .16s var(--ease-liquid), transform .14s var(--ease-liquid), box-shadow .16s var(--ease-liquid);
 }
 .page-number.current {
   background: var(--primary);
@@ -971,9 +977,11 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   font-weight: 650;
   box-shadow: var(--primary-shadow);
 }
-.page-number:hover:not(.current) { background: var(--primary-soft); color: var(--primary-ink); }
-.page-number:active:not(.current) { transform: scale(0.93); }
-.page-ellipsis { display: inline-flex; flex: 0 0 20px; height: 30px; align-items: center; justify-content: center; color: var(--muted); }
+.page-number:hover:not(.current) {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  transition: background-color .14s ease, color .14s ease;
+}
 
 .empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 52px 16px; gap: 10px; color: var(--muted); }
 .empty-state > svg { color: var(--primary-ink); }
@@ -1108,8 +1116,6 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   -webkit-backdrop-filter: var(--glass-card-blur);
   box-shadow: var(--glass-card-shadow);
 }
-.contest-pagination > div { flex-wrap: wrap; }
-.contest-pagination .page-number { display: inline-flex; align-items: center; justify-content: center; }
 .contest-pagination .icon-button[aria-disabled=true] { opacity: .35; }
 .contest-pagination .icon-button[aria-disabled=true]:hover { background: none; color: var(--muted); }
 
@@ -1583,6 +1589,10 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   .breadcrumb { font-size: 11px; gap: 7px; margin-bottom: 14px; }
 }
 
+@media (max-width: 480px) {
+  .pagination { flex-direction: column; }
+}
+
 @media (max-width: 380px) {
   .site-header { padding-inline: 8px; }
   .header-inner { padding-inline: 10px; }
@@ -1642,7 +1652,7 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   .github-link:hover, .github-link:active, .contest-card:hover, .contest-card:active,
   .training-card:hover, .filter-chip:hover, .filter-chip:active,
   .main-nav a:active, .level-option:active,
-  .icon-button:active, .page-number:active, .solve-button:active,
+  .icon-button:active, .solve-button:active,
   .contest-back:hover, .contest-card:hover .contest-card-arrow,
   .training-heatmap-cells a.training-heatmap-cell:hover {
     transform: none !important;

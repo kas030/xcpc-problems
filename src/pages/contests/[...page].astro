@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react';
 import Layout from '../../layouts/Layout.astro';
 import ContestLogo from '../../components/ContestLogo.astro';
 import { catalog, CONTESTS_PER_PAGE } from '../../lib/catalog';
+import { paginationItems } from '../../lib/pagination';
 import { href } from '../../lib/urls';
 
 import { buildCacheKey } from '../../lib/build-cache';
@@ -27,8 +28,6 @@ export const getStaticPaths = (() => {
 
 const { contests, currentPage, totalPages, total, start } = Astro.props;
 const pageHref = (page: number) => href(page === 1 ? 'contests' : `contests/page/${page}`);
-const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1)
-  .filter(page => totalPages <= 7 || page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1);
 ---
 <Layout title={`${currentPage === 1 ? '比赛目录' : `比赛目录 · 第 ${currentPage} 页`} · XCPC 题单`} active="contests">
   <h1 class="sr-only">比赛目录{currentPage > 1 && ` · 第 ${currentPage} 页`}</h1>
@@ -48,10 +47,10 @@ const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1)
     <span>{total ? `${start + 1}–${start + contests.length}` : '0'} / {total} 场比赛</span>
     {totalPages > 1 && <div>
       {currentPage > 1 ? <a class="icon-button" href={pageHref(currentPage - 1)} rel="prev" aria-label="上一页"><ChevronLeft size={17} aria-hidden="true" /></a> : <span class="icon-button" aria-label="上一页" aria-disabled="true"><ChevronLeft size={17} aria-hidden="true" /></span>}
-      {pageNumbers.map((page, index) => <>
-        {index > 0 && pageNumbers[index - 1] !== page - 1 && <span class="page-ellipsis" aria-hidden="true"><Ellipsis size={16} /></span>}
-        <a class:list={['page-number', { current: page === currentPage }]} href={pageHref(page)} aria-label={`第 ${page} 页`} aria-current={page === currentPage ? 'page' : undefined}>{page}</a>
-      </>)}
+      {paginationItems(currentPage, totalPages).map(page => page === '…'
+        ? <span class="page-ellipsis" aria-hidden="true"><Ellipsis size={16} /></span>
+        : <a class:list={['page-number', { current: page === currentPage }]} href={pageHref(page)} aria-label={`第 ${page} 页`} aria-current={page === currentPage ? 'page' : undefined}>{page}</a>
+      )}
       {currentPage < totalPages ? <a class="icon-button" href={pageHref(currentPage + 1)} rel="next" aria-label="下一页"><ChevronRight size={17} aria-hidden="true" /></a> : <span class="icon-button" aria-label="下一页" aria-disabled="true"><ChevronRight size={17} aria-hidden="true" /></span>}
     </div>}
   </nav>
