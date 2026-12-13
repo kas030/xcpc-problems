@@ -42,7 +42,7 @@ export default function Select<Value extends string>({ id, label, value, options
       }
       const edge = 8;
       const gap = 6;
-      const width = Math.min(Math.max(rect.width, 160), window.innerWidth - edge * 2);
+      const width = Math.min(rect.width, window.innerWidth - edge * 2);
       const below = window.innerHeight - rect.bottom - gap - edge;
       const above = rect.top - gap - edge;
       // Allow six touch-sized options plus the panel padding and borders.
@@ -54,7 +54,7 @@ export default function Select<Value extends string>({ id, label, value, options
       setMenuStyle({
         width,
         maxHeight,
-        left: Math.max(edge, Math.min(rect.right - width, window.innerWidth - width - edge)),
+        left: Math.max(edge, Math.min(rect.left, window.innerWidth - width - edge)),
         top: Math.max(edge, upwards ? rect.top - gap - height : rect.bottom + gap),
       });
     };
