@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-13",
+  "checkedAt": "2026-12-13",
   "problems": {
     "ccpc-2022-final/G": {
       "qojId": 6507,
@@ -6280,6 +6280,136 @@
           "reason": "根据对应官方英文题面恢复中文页缺失图示"
         }
       ]
+    },
+    "icpc-2026-wuhan/A": {
+      "qojId": 23656,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23656/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23656&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "7c54565de5cd6cfb404ece0b0f25a5e4c1971510849c73e9ad45e2bd04ab0a15",
+      "capturedAt": "2026-12-13T14:18:31.568557+00:00"
+    },
+    "icpc-2026-wuhan/B": {
+      "qojId": 23657,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23657/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23657&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "9fbd16dfa5fa658b2cadbc791a7f7ec4742070d3a78499868c34ed6d8e60af86",
+      "capturedAt": "2026-12-13T14:18:57.738993+00:00"
+    },
+    "icpc-2026-wuhan/C": {
+      "qojId": 23658,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23658/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23658&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "7a0b10e39988d1a660ab1bfee87ae9b06f4ad4efd9943674b6cb6107dc5e3df6",
+      "capturedAt": "2026-12-13T14:19:09.075076+00:00"
+    },
+    "icpc-2026-wuhan/D": {
+      "qojId": 23659,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23659/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23659&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "9dad6df675a2edd20e24b6404e0eff42293f86190fe9f49905e09736a91c12ef",
+      "capturedAt": "2026-12-13T14:19:21.051746+00:00"
+    },
+    "icpc-2026-wuhan/E": {
+      "qojId": 23660,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23660/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23660&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "06a9f58fc81eac29225dc06f11615253d61642af7cc01ca63ee0d74ef62b5a7a",
+      "capturedAt": "2026-12-13T14:19:32.474905+00:00"
+    },
+    "icpc-2026-wuhan/F": {
+      "qojId": 23661,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23661/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23661&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "ad8a1d4fd9df3e22317c1fb4815cfc2936636e72acc89994a6beecdc22edc058",
+      "capturedAt": "2026-12-13T14:19:43.709599+00:00"
+    },
+    "icpc-2026-wuhan/G": {
+      "qojId": 23662,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23662/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23662&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "bc304da3eb9076675e53d842209d89e90184941c30d2690db205c72eefd0eb99",
+      "capturedAt": "2026-12-13T14:19:55.049372+00:00"
+    },
+    "icpc-2026-wuhan/H": {
+      "qojId": 23663,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23663/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23663&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "2b34153a661ff847b42cbc371e2d5e466a96dbcc67d18bf31002e4b570d1035b",
+      "capturedAt": "2026-12-13T14:20:06.309754+00:00"
+    },
+    "icpc-2026-wuhan/I": {
+      "qojId": 23664,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23664/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23664&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "53825ec7fae22e6ec369cf78bdee42600034d10842bd456781aa5ddbf82f4bc6",
+      "capturedAt": "2026-12-13T14:20:17.493792+00:00"
+    },
+    "icpc-2026-wuhan/J": {
+      "qojId": 23665,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23665/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23665&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "1d948cee7cf02f730c8c79f16ea79e3dd99f12bec54bc7b30042fa0fb9318224",
+      "capturedAt": "2026-12-13T14:20:28.865671+00:00"
+    },
+    "icpc-2026-wuhan/K": {
+      "qojId": 23666,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23666/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23666&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "fd1ed72918be122a23221128b533aa1e1b633328613060a53f9d96d3b5fe9a56",
+      "capturedAt": "2026-12-13T14:20:39.950717+00:00"
+    },
+    "icpc-2026-wuhan/L": {
+      "qojId": 23667,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23667/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23667&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "aeafd6153adce45af8c7c1d8d9b5c1f0e779451cafa00953120ab026c81ab51d",
+      "capturedAt": "2026-12-13T14:20:51.132463+00:00"
+    },
+    "icpc-2026-wuhan/M": {
+      "qojId": 23668,
+      "status": "chinese",
+      "source": "https://qoj.ac/problem/23668/statement/zh_cn",
+      "format": "pdf",
+      "url": "https://qoj.ac/download.php?type=statement&id=23668&ver=zh_cn",
+      "aiTranslated": false,
+      "sourceHash": "7b1ecabe07c7919f0abb1d2ccba01d068dab8e6cad48dfce4a05ee9737c8aef1",
+      "capturedAt": "2026-12-13T14:21:02.320162+00:00"
     }
   }
 }
