@@ -13,7 +13,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3f5f9" />
+    <meta name="theme-color" content="#dfe6f0" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -21,8 +21,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32.png`} />
     <link rel="icon" type="image/png" sizes="16x16" href={`${base}/favicon-16.png`} />
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const key = 'xcpc-problems:theme:v1';
+        let theme = null;
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch {}
+        if (!theme) {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#283344' : '#dfe6f0');
+      })();
+    </script>
   </head>
   <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
     <a class="skip-link" href="#main">跳至主要内容</a>
     <header class="site-header">
       <div class="header-inner">
@@ -36,13 +53,68 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           <a href={href('training')} class:list={{ active: active === 'training' }} aria-current={active === 'training' ? 'page' : undefined}>训练情况</a>
           <a href={href('methodology')} class:list={['nav-help', { active: active === 'methodology' }]} aria-current={active === 'methodology' ? 'page' : undefined}>分级说明</a>
         </nav>
-        <a class="github-link" href="https://github.com/kas030/xcpc-problems" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看源码" title="在 GitHub 查看源码">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M9 19c-4.3 1.3-4.3-2-6-2m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.3 4.3 0 0 0-.1-3.3s-1.1-.3-3.4 1.3a11.4 11.4 0 0 0-6 0C6.7 2.4 5.6 2.7 5.6 2.7a4.3 4.3 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.2 9.3c0 4.7 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V22"/></svg>
-          <span>GitHub</span><span aria-hidden="true">↗</span>
-        </a>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换浅色或深色主题" title="切换主题">
+            <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="github-link" href="https://github.com/kas030/xcpc-problems" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看源码" title="在 GitHub 查看源码">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M9 19c-4.3 1.3-4.3-2-6-2m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.3 4.3 0 0 0-.1-3.3s-1.1-.3-3.4 1.3a11.4 11.4 0 0 0-6 0C6.7 2.4 5.6 2.7 5.6 2.7a4.3 4.3 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.2 9.3c0 4.7 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V22"/></svg>
+            <span>GitHub</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </header>
     <main id="main" class:list={['page-shell', { 'page-wide': wide }]}><slot /></main>
     <footer class="site-footer"><div><span>榜单数据来自 <a href="https://board.xcpcio.com/" target="_blank" rel="noopener noreferrer">XCPCIO ↗</a></span><span class="footer-divider">/</span><span>数据更新于 {catalog.updatedAt.slice(0,10)}</span></div></footer>
+    <script>
+      const THEME_KEY = 'xcpc-problems:theme:v1';
+      const root = document.documentElement;
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      const readSavedTheme = (): 'light' | 'dark' | null => {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          return saved === 'light' || saved === 'dark' ? saved : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const applyTheme = (theme: 'light' | 'dark') => {
+        root.dataset.theme = theme;
+        if (meta) meta.content = theme === 'dark' ? '#283344' : '#dfe6f0';
+        if (toggle) {
+          const nextLabel = theme === 'dark' ? '切换为浅色主题' : '切换为深色主题';
+          toggle.setAttribute('aria-label', nextLabel);
+          toggle.title = nextLabel;
+        }
+      };
+
+      applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+      toggle?.addEventListener('click', () => {
+        const next: 'light' | 'dark' = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch {}
+      });
+
+      media.addEventListener('change', event => {
+        if (readSavedTheme() === null) {
+          applyTheme(event.matches ? 'dark' : 'light');
+        }
+      });
+
+      window.addEventListener('storage', event => {
+        if (event.key === THEME_KEY || event.key === null) {
+          const saved = readSavedTheme();
+          applyTheme(saved ?? (media.matches ? 'dark' : 'light'));
+        }
+      });
+    </script>
   </body>
 </html>

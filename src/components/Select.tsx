@@ -45,9 +45,12 @@ export default function Select<Value extends string>({ id, label, value, options
       const width = Math.min(Math.max(rect.width, 160), window.innerWidth - edge * 2);
       const below = window.innerHeight - rect.bottom - gap - edge;
       const above = rect.top - gap - edge;
-      const upwards = below < Math.min(menu.current.scrollHeight, 260) && above > below;
-      const maxHeight = Math.max(0, Math.min(260, upwards ? above : below));
-      const height = Math.min(menu.current.scrollHeight + 2, maxHeight);
+      // Allow six touch-sized options plus the panel padding and borders.
+      const heightLimit = 300;
+      const panelHeight = menu.current.scrollHeight + 2;
+      const upwards = below < Math.min(panelHeight, heightLimit) && above > below;
+      const maxHeight = Math.max(0, Math.min(heightLimit, upwards ? above : below));
+      const height = Math.min(panelHeight, maxHeight);
       setMenuStyle({
         width,
         maxHeight,
