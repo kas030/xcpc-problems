@@ -374,7 +374,7 @@ input[type=search]::-webkit-search-cancel-button { cursor: pointer; }
   background: var(--glass-control-bg-hover);
   color: var(--ink);
 }
-.select-trigger[aria-expanded=true] {
+.select-trigger[aria-expanded=true]:hover {
   background: var(--glass-float-bg-strong);
   color: var(--pill-ink);
   border-color: var(--pill-border);
@@ -416,7 +416,11 @@ input[type=search]::-webkit-search-cancel-button { cursor: pointer; }
   user-select: none;
   transition: background .14s ease, color .14s ease;
 }
-.select-option.is-active { background: var(--track-bg); color: var(--ink); }
+.select-option.is-active,
+:where(.select-menu:not(:has(.is-active))) .select-option:hover {
+  background: var(--track-bg);
+  color: var(--ink);
+}
 .select-option[aria-selected=true] {
   color: var(--pill-ink);
   background: var(--pill-bg);
