@@ -6,17 +6,18 @@ export function useDropdown<T extends HTMLElement>(fixedHeight?: number) {
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<T>(null);
 
-  // Render outside the table's clipping container, and keep the menu in the viewport.
+  // Use document coordinates so the portaled menu scrolls with its trigger natively.
   useLayoutEffect(() => {
-    if (!open) return;
+    const button = trigger.current;
+    if (!open || !button) return;
     const viewport = window.visualViewport;
-    const position = (event?: Event) => {
-      if (!trigger.current || !menu.current) return;
-      if (event?.target instanceof Node && menu.current.contains(event.target)) return;
-      const rect = trigger.current.getBoundingClientRect();
-      const top = viewport?.offsetTop ?? 0;
-      const bottom = top + (viewport?.height ?? window.innerHeight);
-      if (!trigger.current.getClientRects().length || rect.bottom < top || rect.top > bottom) {
+    const position = () => {
+      if (!menu.current) return;
+      const rect = button.getBoundingClientRect();
+      const viewportTop = viewport?.offsetTop ?? 0;
+      const top = Math.max(viewportTop, document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0);
+      const bottom = viewportTop + (viewport?.height ?? window.innerHeight);
+      if (!button.getClientRects().length || rect.bottom < top || rect.top > bottom) {
         setOpen(false);
         return;
       }
@@ -35,20 +36,21 @@ export function useDropdown<T extends HTMLElement>(fixedHeight?: number) {
         width,
         height: upwards ? fixedHeight : undefined,
         maxHeight,
-        left: Math.max(edge, Math.min(rect.left, window.innerWidth - width - edge)),
-        top: Math.max(top + edge, upwards ? rect.top - gap - height : rect.bottom + gap),
+        left: window.scrollX + Math.max(edge, Math.min(rect.left, window.innerWidth - width - edge)),
+        top: window.scrollY + (upwards ? rect.top - gap - height : rect.bottom + gap),
       });
     };
     position();
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setOpen(false);
+    });
+    visibility.observe(button);
     viewport?.addEventListener('resize', position);
-    viewport?.addEventListener('scroll', position);
     window.addEventListener('resize', position);
-    window.addEventListener('scroll', position, true);
     return () => {
+      visibility.disconnect();
       viewport?.removeEventListener('resize', position);
-      viewport?.removeEventListener('scroll', position);
       window.removeEventListener('resize', position);
-      window.removeEventListener('scroll', position, true);
     };
   }, [open, fixedHeight]);
 
