@@ -9,7 +9,7 @@ import Select from './Select';
 import { ProblemTable } from './ProblemTable';
 import { progressSaveError, useSolvedProgress } from '../lib/use-solved-progress';
 
-const PER_PAGE = 20;
+const PER_PAGE = 12;
 export default function ProblemBrowser({ catalog }: { catalog: Catalog }) {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const { solved, toggleSolved } = useSolvedProgress();

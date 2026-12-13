@@ -885,6 +885,9 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 .problem-table th.links-column > span { width: 40px; }
 .problem-table th.contest-column ~ th.links-column > span { width: 68px; }
 .problem-table td { padding: 11px 12px; border-bottom: 1px solid var(--row-divider); }
+@media (min-width: 721px) {
+  .browser-grid .problem-table td { padding-block: 9px; }
+}
 .problem-table tbody tr { transition: background .15s ease; }
 .problem-table tbody tr:hover { background: var(--row-hover-bg); }
 .problem-table .difficulty-badge, .problem-table .contest-tag { font-size: 12px; line-height: 1.5; }
