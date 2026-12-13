@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Circle, FileText, MessagesSquare, Trophy } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Circle, FileText, MessagesSquare, Radio, Trophy } from 'lucide-react';
 import { difficultyLabels, type Contest, type Problem } from '../lib/schema';
 import { progressSaveError, useSolvedProgress } from '../lib/use-solved-progress';
 import { problemHref } from '../lib/urls';
@@ -44,10 +44,11 @@ export function ProblemTable({ problems, caption, contests, solved, onToggleSolv
         </td>
         <td><div className="problem-heading">
           <a className="problem-title" href={problemHref(p.id)} target="_blank" rel="noopener noreferrer"><span className="problem-letter">{p.label}</span><span>{p.title}</span></a>
-          {(contests || statementType || p.interactive) && <div className="problem-meta">
+          {(contests || statementType || p.interactive || p.communication) && <div className="problem-meta">
             {contests && <span className="compact-contest" data-series={p.series}>{p.contestShortName}</span>}
             {statementType && <span className="statement-indicator"><FileText size={11} aria-hidden="true"/>{statementType}</span>}
             {p.interactive && <span className="statement-indicator"><MessagesSquare size={11} aria-hidden="true"/>交互题</span>}
+            {p.communication && <span className="statement-indicator"><Radio size={11} aria-hidden="true"/>通信题</span>}
           </div>}
         </div></td>
         <td><span className={`difficulty-badge ${p.difficulty}`} title={p.reason}>{difficultyLabels[p.difficulty]}</span></td>

@@ -37,6 +37,24 @@ test('OR within a facet, AND across facets, plus local progress', () => {
   assert.equal(filterProblems(problems, { ...emptyFilters(), query: 'tree 13' })[0].id, 'b/A');
 });
 
+test('communication and interactive filters overlap only for problems with both flags', () => {
+  const all = [
+    problems[0],
+    { ...problems[1], communication: true },
+    { ...problems[2], interactive: true },
+    { ...problems[2], id: 'b/B', interactive: true, communication: true },
+  ];
+  const ids = (search: string) => filterProblems(all, parseFilters(search)).map(p => p.id);
+  assert.deepEqual(ids('?type=communication'), ['a/B', 'b/B']);
+  assert.deepEqual(ids('?type=interactive'), ['b/A', 'b/B']);
+  assert.deepEqual(ids('?type=standard'), ['a/A']);
+  assert.deepEqual(ids('?type=communication&year=2024&level=silver'), ['a/B']);
+  assert.deepEqual(ids('?q=通信题'), ['a/B', 'b/B']);
+  assert.deepEqual(ids('?q=通信题+交互题'), ['b/B']);
+  assert.deepEqual(parseFilters('?type=invalid'), emptyFilters());
+  assert.equal(serializeFilters(parseFilters('?type=communication')), 'type=communication');
+});
+
 test('old pending difficulty and language links still show results and preserve valid filters', () => {
   const filters = parseFilters('?level=pending&zh=1&contest=a');
   assert.deepEqual(filterProblems(problems, filters).map(p => p.id), ['a/A', 'a/B']);

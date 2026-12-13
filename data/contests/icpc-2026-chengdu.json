@@ -130,6 +130,7 @@
       "label": "I",
       "title": "Invisible Edges",
       "qojId": 23600,
+      "communication": true,
       "statement": {
         "url": "https://qoj.ac/download.php?type=attachments&id=4607&r=0",
         "language": "en",

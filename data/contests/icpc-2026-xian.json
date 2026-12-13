@@ -155,6 +155,7 @@
       "label": "K",
       "title": "Kikai No Tsubasa",
       "qojId": 20061,
+      "communication": true,
       "statement": {
         "url": "https://qoj.ac/download.php?type=attachments&id=4593&r=0",
         "language": "en",

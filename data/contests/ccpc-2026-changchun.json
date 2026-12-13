@@ -131,6 +131,7 @@
       "title": "事不过三",
       "qojId": 22918,
       "interactive": true,
+      "communication": true,
       "statement": {
         "url": "https://qoj.ac/download.php?type=attachments&id=4582&r=0",
         "language": "zh",

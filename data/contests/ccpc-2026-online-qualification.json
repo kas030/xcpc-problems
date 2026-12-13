@@ -69,6 +69,7 @@
       "label": "H",
       "title": "Hidden Permutation",
       "qojId": 20722,
+      "communication": true,
       "statement": {
         "url": "https://qoj.ac/download.php?type=statement&id=20722",
         "language": "en",

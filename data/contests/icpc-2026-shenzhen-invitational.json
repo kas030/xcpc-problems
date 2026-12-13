@@ -118,6 +118,7 @@
       "label": "H",
       "title": "Telepathy",
       "qojId": 17760,
+      "communication": true,
       "statement": {
         "url": "https://sua.ac/wiki/2026-icpc-invitational-shenzhen/contest-zh.pdf",
         "format": "pdf",

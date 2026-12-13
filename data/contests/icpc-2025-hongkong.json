@@ -90,6 +90,7 @@
       "label": "F",
       "title": "Find the Circuit",
       "qojId": 15437,
+      "communication": true,
       "statement": {
         "url": "https://qoj.ac/download.php?type=attachments&id=3169&r=0",
         "language": "en",

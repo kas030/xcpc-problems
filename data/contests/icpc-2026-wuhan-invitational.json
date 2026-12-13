@@ -129,6 +129,7 @@
       "label": "I",
       "title": "Nailoong vs. Bombloong 2",
       "qojId": 18436,
+      "communication": true,
       "statement": {
         "url": "https://qoj.ac/download.php?type=attachments&id=3799&r=1",
         "language": "zh",

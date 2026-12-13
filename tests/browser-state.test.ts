@@ -6,7 +6,7 @@ import { BROWSER_STATE_STORAGE_KEY, parseBrowserState, readBrowserState, saveBro
 test('browser state preserves filters, sorting and the selected page', () => {
   const filters = {
     ...emptyFilters(), query: '树', difficulties: ['gold', 'silver'] as const,
-    contests: ['icpc-2024-kunming'], year: '2024', progress: 'todo' as const,
+    contests: ['icpc-2024-kunming'], year: '2024', type: 'communication' as const, progress: 'todo' as const,
     sort: 'rate' as const, order: 'desc' as const,
   };
   const state = { filters: { ...filters, difficulties: [...filters.difficulties] }, page: 3 };

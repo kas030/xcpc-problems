@@ -48,6 +48,7 @@ export const contestDefinitionSchema = z.object({
     title: z.string().min(1),
     qojId: z.number().int().positive(),
     interactive: z.boolean().default(false),
+    communication: z.boolean().optional(),
     statement: statementSchema.optional(),
   })).min(1),
 });
@@ -89,6 +90,7 @@ export interface Problem {
   title: string;
   qojId: number;
   interactive: boolean;
+  communication?: boolean;
   difficulty: Difficulty;
   reason: string;
   solved: number;

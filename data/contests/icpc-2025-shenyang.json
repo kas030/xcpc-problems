@@ -51,6 +51,7 @@
       "label": "C",
       "title": "Buggy Painting Software II",
       "qojId": 14942,
+      "communication": true,
       "statement": {
         "url": "https://qoj.ac/download.php?type=attachments&id=2641&r=1",
         "language": "zh",

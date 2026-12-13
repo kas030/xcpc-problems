@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, Check, ChevronLeft, ChevronRight, Ellipsis, Filter, Search, Share2, X } from 'lucide-react';
 import type { Catalog, Difficulty } from '../lib/schema';
 import { difficultyLabels, difficultyNames } from '../lib/schema';
-import { emptyFilters, filterProblems, type Filters } from '../lib/filters';
+import { emptyFilters, filterProblems, problemTypeOptions, type Filters } from '../lib/filters';
 import { paginationItems } from '../lib/pagination';
 import { parseBrowserState, readBrowserState, saveBrowserState, serializeBrowserState } from '../lib/browser-state';
 import Select from './Select';
@@ -48,7 +48,7 @@ export default function ProblemBrowser({ catalog }: { catalog: Catalog }) {
     saveBrowserState(query);
   }, [filters, page, currentPage, ready]);
   const visible = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
-  const activeCount = filters.difficulties.length + filters.contests.length + Number(!!filters.year) + Number(filters.progress !== 'all');
+  const activeCount = filters.difficulties.length + filters.contests.length + Number(!!filters.year) + Number(filters.type !== 'all') + Number(filters.progress !== 'all');
   const levelCounts = Object.fromEntries(difficultyNames.map(d => [d, catalog.problems.filter(p => p.difficulty === d).length]));
   const contestById = new Map(catalog.contests.map(c => [c.id, c]));
   const years = [...new Set(catalog.contests.map(c => c.year))].sort((a, b) => b - a);
@@ -70,6 +70,10 @@ export default function ProblemBrowser({ catalog }: { catalog: Catalog }) {
           <label className="filter-label" htmlFor="contest">所属比赛</label>
           <ContestSelect contests={catalog.contests} years={years} year={filters.year} selected={filters.contests} onToggle={toggleContest} />
         </div>
+        <div className="filter-section">
+          <label className="filter-label" htmlFor="problem-type">题型</label>
+          <Select id="problem-type" label="题型" value={filters.type} onChange={type => update({ type })} options={problemTypeOptions} />
+        </div>
         <div className="filter-section"><label className="filter-label" htmlFor="progress">训练进度</label><Select<Filters['progress']> id="progress" label="训练进度" value={filters.progress} onChange={progress => update({ progress })} options={[{ value: 'all', label: '全部题目' }, { value: 'todo', label: '未完成' }, { value: 'done', label: '已完成' }]} /></div>
       </aside>
       <section className="results-panel" aria-label="题目列表">
@@ -79,6 +83,7 @@ export default function ProblemBrowser({ catalog }: { catalog: Catalog }) {
           {filters.difficulties.map(d => <button key={d} className="filter-chip" onClick={() => toggleLevel(d)}>{difficultyLabels[d]}<X size={12}/></button>)}
           {filters.year && <button className="filter-chip" onClick={() => updateYear('')}>{filters.year}<X size={12}/></button>}
           {filters.contests.map(id => <button key={id} className="filter-chip" onClick={() => toggleContest(id)}>{contestById.get(id)?.shortName ?? id}<X size={12}/></button>)}
+          {filters.type !== 'all' && <button className="filter-chip" onClick={() => update({ type: 'all' })}>{problemTypeOptions.find(option => option.value === filters.type)?.label}<X size={12}/></button>}
           {filters.progress !== 'all' && <button className="filter-chip" onClick={() => update({ progress: 'all' })}>{filters.progress === 'todo' ? '未完成' : '已完成'}<X size={12}/></button>}
           <button className="text-button" onClick={clear}>清除全部</button>
         </div>}

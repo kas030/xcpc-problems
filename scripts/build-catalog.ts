@@ -37,6 +37,7 @@ export async function buildCatalog(write = true): Promise<Catalog> {
         id: `${definition.id}/${p.label}`, contestId: definition.id,
         contestShortName: definition.shortName, year: definition.year, series: definition.series,
         label: p.label, title: p.title, qojId: p.qojId, interactive: p.interactive,
+        ...(p.communication && { communication: true }),
         difficulty: stats.difficulty, reason: stats.reason, solved: stats.solved,
         participants: analysis.participants, cohorts: stats.cohorts,
         ...((p.statement ?? definition.statement) ? { statement: p.statement ?? definition.statement } : {}),

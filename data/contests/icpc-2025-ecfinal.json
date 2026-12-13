@@ -157,6 +157,7 @@
       "title": "Magically Marked Matching Master",
       "qojId": 16338,
       "interactive": true,
+      "communication": true,
       "statement": {
         "url": "https://sua.ac/wiki/2025-icpc-ecfinal/contest-en.pdf",
         "format": "pdf",
@@ -170,6 +171,7 @@
       "label": "L",
       "title": "Logical Resonance",
       "qojId": 16339,
+      "communication": true,
       "statement": {
         "url": "https://sua.ac/wiki/2025-icpc-ecfinal/contest-en.pdf",
         "format": "pdf",
