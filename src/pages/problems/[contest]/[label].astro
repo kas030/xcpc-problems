@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
+import StatementPdf from '../../../components/StatementPdf.astro';
 import { catalog } from '../../../lib/catalog';
 import { base, href } from '../../../lib/urls';
 import { difficultyLabels } from '../../../lib/schema';
@@ -32,7 +33,7 @@ const sourceUrl = statement?.format === 'pdf' ? `${statement.url}${pdfFragment}`
 const localPdf = statement?.format === 'pdf' ? statementPdfs.get(statement.url) : undefined;
 const bookletUrl = localPdf ? `${localPdf}${pdfFragment}` : sourceUrl;
 const singlePdf = problemPdfPath(problem.id, statement);
-const readerUrl = singlePdf ? `${base}/${singlePdf}#view=FitH` : bookletUrl;
+const readerUrl = singlePdf ? `${base}/${singlePdf}` : undefined;
 const translated = !!Content && entry?.data.language === 'zh' && entry.data.status !== 'official' && statement?.language === 'en' && statement.provenance === 'official';
 const originalEntry = translated && statement?.format === 'html' ? (await getCollection('originals')).find(e => e.data.problemId === problem.id && e.data.source === statement.url) : undefined;
 const originalRendered = originalEntry ? await render(originalEntry) : undefined;
@@ -61,12 +62,12 @@ if (entry?.data.format === 'pdf' && !qojPdf) throw new Error(`QOJ 中文 PDF 缺
           </fieldset>}
           {statement && <a class="booklet-link" href={bookletUrl} target="_blank" rel="noopener noreferrer" title={isBooklet ? '在新标签页打开完整题册' : '在新标签页打开原始题面'}><span>{isBooklet ? '完整题册' : '原始题面'}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>}
         </div>}
-        {qojPdf && <iframe data-translation class="pdf-frame" src={`${qojPdf}#view=FitH`} title={`${problem.label}. ${problem.title} QOJ 中文题面`} referrerpolicy="no-referrer" />}
-        {Content ? <article class="prose statement-prose" data-translation lang={entry!.data.language === 'zh' ? 'zh-CN' : 'en'}><Content /></article> : statement?.format === 'pdf' && localPdf ? <>
-          <iframe class="pdf-frame" src={readerUrl} title={`${problem.label}. ${problem.title} ${statement.language === 'zh' ? '中文' : ''}题面`} referrerpolicy="no-referrer" />
-        </> : null}
+        {qojPdf && <StatementPdf translation src={qojPdf} title={`${problem.label}. ${problem.title} QOJ 中文题面`} />}
+        {Content ? <article class="prose statement-prose" data-translation lang={entry!.data.language === 'zh' ? 'zh-CN' : 'en'}><Content /></article> : readerUrl && (
+          <StatementPdf src={readerUrl} title={`${problem.label}. ${problem.title} ${statement?.language === 'zh' ? '中文' : ''}题面`} />
+        )}
         {translated && <div data-original lang="en">
-          {OriginalContent ? <article class="prose statement-prose"><OriginalContent /></article> : statement?.format === 'pdf' && localPdf ? <iframe class="pdf-frame" src={readerUrl} title={`${problem.label}. ${problem.title} 官方英文题面`} referrerpolicy="no-referrer" loading="lazy" /> : <p class="statement-prose"><a class="button" href={sourceUrl} target="_blank" rel="noopener noreferrer">打开官方英文题面 ↗</a></p>}
+          {OriginalContent ? <article class="prose statement-prose"><OriginalContent /></article> : readerUrl ? <StatementPdf src={readerUrl} title={`${problem.label}. ${problem.title} 官方英文题面`} /> : <p class="statement-prose"><a class="button" href={sourceUrl} target="_blank" rel="noopener noreferrer">打开官方英文题面 ↗</a></p>}
         </div>}
       </div>}
     </section>

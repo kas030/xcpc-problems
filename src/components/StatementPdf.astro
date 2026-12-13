@@ -1,0 +1,78 @@
+---
+interface Props { src: string; title: string; translation?: boolean }
+const { src, title, translation } = Astro.props;
+---
+<div class="pdf-reader" data-translation={translation}>
+  <a href={src} title={title} target="_blank" rel="noopener noreferrer">打开 PDF 题面 ↗</a>
+</div>
+
+<script>
+  import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+
+  // iPadOS can identify as a Mac when requesting the desktop site.
+  const appleTouch = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
+
+  async function renderPages(link: HTMLAnchorElement) {
+    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+    const task = pdfjs.getDocument({ url: link.href });
+    try {
+      const pdf = await task.promise;
+      // Render for both orientations once. CSS follows rotation and Split View.
+      const width = Math.min(2000, Math.max(screen.width, screen.height) * devicePixelRatio);
+      for (let number = 1; number <= pdf.numPages; number++) {
+        const page = await pdf.getPage(number);
+        const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        canvas.setAttribute('aria-label', `${link.title}，第 ${number} / ${pdf.numPages} 页`);
+        await page.render({ canvas, viewport }).promise;
+        link.before(canvas);
+        page.cleanup();
+      }
+    } finally {
+      await task.destroy();
+    }
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('.pdf-reader > a').forEach(link => {
+    const reader = link.parentElement!;
+    if (!appleTouch) {
+      const frame = document.createElement('iframe');
+      frame.className = 'pdf-frame';
+      frame.title = link.title;
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer';
+      frame.src = `${link.href}#view=FitH`;
+      link.replaceWith(frame);
+      return;
+    }
+
+    reader.classList.add('pdf-scroll');
+    reader.tabIndex = 0;
+    reader.setAttribute('role', 'region');
+    reader.setAttribute('aria-label', link.title);
+
+    // Wait for the selected language to become visible.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      link.textContent = '正在加载题面…';
+      renderPages(link).then(() => link.remove()).catch(error => {
+        console.error(error);
+        link.textContent = '预览失败，打开 PDF 题面 ↗';
+      });
+    });
+    observer.observe(reader);
+  });
+</script>
+
+<style>
+  .pdf-reader { background: var(--surface-soft); text-align: center; }
+  .pdf-scroll { max-height: min(80vh, 960px); max-height: min(80svh, 960px); overflow-y: auto; }
+  .pdf-reader > a { display: inline-block; padding: 16px; color: var(--primary-hover); }
+  .pdf-reader :global(canvas) { display: block; width: 100%; height: auto; }
+  .pdf-reader :global(canvas + canvas) { margin-top: 8px; }
+</style>
