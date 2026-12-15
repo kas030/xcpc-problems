@@ -15,6 +15,7 @@
   --scrollbar-thumb: rgba(100, 116, 139, 0.28);
   --scrollbar-thumb-hover: rgba(100, 116, 139, 0.48);
 
+  /* Keep backdrop-filter last so the production build retains the standard property. */
   --glass-sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.16), transparent 110px);
   --header-bg: rgba(248, 251, 255, 0.74);
   --header-border: rgba(62, 87, 125, 0.14);
@@ -404,8 +405,8 @@ input[type=search]::-webkit-search-cancel-button { cursor: pointer; }
   overscroll-behavior: contain;
   border: 1px solid var(--glass-float-border);
   background: var(--glass-sheen), var(--glass-float-bg-strong);
-  backdrop-filter: var(--glass-float-blur);
   -webkit-backdrop-filter: var(--glass-float-blur);
+  backdrop-filter: var(--glass-float-blur);
   color: var(--ink-2);
   box-shadow: var(--glass-menu-shadow), var(--glass-float-shadow);
 }
@@ -441,8 +442,8 @@ input[type=search]::-webkit-search-cancel-button { cursor: pointer; }
   top: 0;
   z-index: 35;
   background: var(--header-bg);
-  backdrop-filter: var(--header-blur);
   -webkit-backdrop-filter: var(--header-blur);
+  backdrop-filter: var(--header-blur);
   border-bottom: 1px solid var(--header-border);
 }
 .header-inner {
@@ -591,8 +592,8 @@ input[type=search]::-webkit-search-cancel-button { cursor: pointer; }
 .filters-panel {
   border: 1px solid var(--glass-card-border);
   background: var(--glass-card-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   box-shadow: var(--glass-card-shadow);
   border-radius: var(--radius-card);
   padding: 18px 16px;
@@ -719,8 +720,8 @@ input[type=search]::-webkit-search-cancel-button { cursor: pointer; }
   gap: 10px;
   padding: 0 16px;
   background: var(--glass-float-bg);
-  backdrop-filter: var(--glass-float-blur);
   -webkit-backdrop-filter: var(--glass-float-blur);
+  backdrop-filter: var(--glass-float-blur);
   border: 1px solid var(--glass-float-border);
   border-radius: var(--radius-pill);
   box-shadow: var(--glass-float-shadow);
@@ -749,8 +750,8 @@ input[type=search]::-webkit-search-cancel-button { cursor: pointer; }
   border-radius: var(--radius-pill);
   min-height: 38px;
   background: var(--glass-control-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   box-shadow: var(--glass-control-shadow);
   color: var(--ink);
   font-size: 12px;
@@ -869,8 +870,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 .table-card {
   --table-inset: 18px;
   background: var(--glass-card-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   border: 1px solid var(--glass-card-border);
   box-shadow: var(--glass-card-shadow);
   border-radius: var(--radius-card);
@@ -1034,8 +1035,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   align-items: center;
   gap: 8px;
   background: var(--toast-bg);
-  backdrop-filter: var(--glass-float-blur);
   -webkit-backdrop-filter: var(--glass-float-blur);
+  backdrop-filter: var(--glass-float-blur);
   border: 1px solid var(--toast-border);
   color: var(--toast-ink);
   border-radius: var(--radius-pill);
@@ -1059,8 +1060,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   border: 1px solid var(--glass-card-border);
   border-radius: var(--radius-card);
   background: var(--glass-card-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   box-shadow: var(--glass-card-shadow);
   min-width: 0;
   transition: border-color .18s var(--ease-liquid), box-shadow .18s var(--ease-liquid), transform .18s var(--ease-liquid);
@@ -1085,8 +1086,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   flex-wrap: wrap;
   border: 1px solid var(--glass-card-border);
   background: var(--glass-card-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   box-shadow: var(--glass-card-shadow);
   border-radius: var(--radius-panel);
   padding: 14px 18px;
@@ -1148,8 +1149,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   border: 1px solid var(--glass-card-border);
   border-radius: var(--radius-pill);
   background: var(--glass-card-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   box-shadow: var(--glass-card-shadow);
 }
 .contest-pagination .icon-button[aria-disabled=true] { opacity: .35; }
@@ -1161,8 +1162,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   column-gap: 16px;
   min-width: 0;
   background: var(--glass-card-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   border: 1px solid var(--glass-card-border);
   box-shadow: var(--glass-card-shadow);
   border-radius: var(--radius-card);
@@ -1212,8 +1213,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   border: 1px solid var(--glass-float-border);
   border-radius: 14px;
   background: var(--glass-float-bg-strong);
-  backdrop-filter: var(--glass-float-blur);
   -webkit-backdrop-filter: var(--glass-float-blur);
+  backdrop-filter: var(--glass-float-blur);
   color: var(--ink-2);
   font-size: 12px;
   box-shadow: var(--glass-float-shadow);
@@ -1229,8 +1230,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 .notice {
   border: 1px solid var(--notice-border);
   background: var(--notice-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   border-radius: 14px;
   color: var(--notice-ink);
   font-size: 12px;
@@ -1257,8 +1258,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 /* Reading layer: higher opacity frosted glass for long-form comfort */
 .reading-card {
   background: var(--glass-reading-bg);
-  backdrop-filter: var(--glass-reading-blur);
   -webkit-backdrop-filter: var(--glass-reading-blur);
+  backdrop-filter: var(--glass-reading-blur);
   border: 1px solid var(--glass-card-border);
   box-shadow: var(--glass-card-shadow);
   border-radius: var(--radius-card);
@@ -1293,8 +1294,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 .detail-sidebar { display: flex; flex-direction: column; gap: 14px; }
 .detail-card {
   background: var(--glass-card-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   border: 1px solid var(--glass-card-border);
   box-shadow: var(--glass-card-shadow);
   border-radius: var(--radius-card);
@@ -1466,8 +1467,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 .guide-paper {
   padding: 30px 36px;
   background: var(--glass-reading-bg);
-  backdrop-filter: var(--glass-reading-blur);
   -webkit-backdrop-filter: var(--glass-reading-blur);
+  backdrop-filter: var(--glass-reading-blur);
   border: 1px solid var(--glass-card-border);
   box-shadow: var(--glass-card-shadow);
   border-radius: var(--radius-card);
@@ -1480,8 +1481,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   padding: 52px 28px;
   border-radius: var(--radius-card);
   background: var(--glass-card-bg);
-  backdrop-filter: var(--glass-card-blur);
   -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
   border: 1px solid var(--glass-card-border);
   box-shadow: var(--glass-card-shadow);
 }
@@ -1666,8 +1667,8 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
   border: 1px solid var(--glass-float-border);
   border-radius: 14px;
   background: var(--glass-float-bg-strong);
-  backdrop-filter: var(--glass-float-blur);
   -webkit-backdrop-filter: var(--glass-float-blur);
+  backdrop-filter: var(--glass-float-blur);
   box-shadow: var(--glass-float-shadow);
   font-size: 12px;
   line-height: 1.6;
@@ -1693,7 +1694,7 @@ a.contest-tag:hover { background: var(--contest-hover-bg); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .site-header { background: var(--glass-float-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-header { background: var(--glass-float-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root {
     --glass-float-bg: #ffffff;
     --glass-float-bg-strong: #ffffff;
